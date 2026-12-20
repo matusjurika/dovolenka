@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vianočný darček pre Teba ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a221b;
+      --bg-mid: #103227;
+      --gold: #d4af37;
+      --gold-light: #f3e09b;
+      --cream: #fcf9f2;
+      --ink: #1e2d26;
+      --muted: #607268;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #174335 0%, var(--bg-dark) 70%);
+      color: var(--cream);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Jemné sneženie */
+    .snow {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 140px 80px, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 260px 40px, rgba(255,255,255,0.5), transparent),
+        radial-gradient(2.5px 2.5px at 80px 180px, rgba(243,224,155,0.45), transparent),
+        radial-gradient(1.5px 1.5px at 330px 210px, rgba(255,255,255,0.5), transparent);
+      background-size: 380px 280px;
+      animation: snowfall 16s linear infinite;
+    }
+
+    @keyframes snowfall {
+      from { background-position: 0 0; }
+      to { background-position: 0 280px; }
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      margin: 14px 0 30px;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      line-height: 1.18;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    header p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(252, 249, 242, 0.85);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .coupons {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .coupon {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 18px;
+      position: relative;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+      border: 2px solid var(--gold);
+      overflow: hidden;
+    }
+
+    /* Vykrojené bočné kruhy ako na skutočnom kupóne */
+    .coupon::before, .coupon::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      top: 58%;
+      transform: translateY(-50%);
+      border: 2px solid var(--gold);
+      z-index: 2;
+    }
+    .coupon::before { left: -14px; }
+    .coupon::after { right: -14px; }
+
+    .coupon-top {
+      padding: 18px 20px 14px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7f1e1 100%);
+      border-bottom: 1.5px dashed rgba(212, 175, 55, 0.65);
+    }
+
+    .coupon-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .coupon-no {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .coupon-tag {
+      font-size: 10px;
+      background: var(--bg-mid);
+      color: var(--gold-light);
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+
+    .illustration {
+      width: 100%;
+      height: 118px;
+      background: #efe6cf;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .illustration svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .coupon h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .coupon-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .coupon-bottom {
+      padding: 13px 22px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      background: var(--cream);
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-item strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--gold-light);
+    }
+    footer small {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-style: normal;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(252, 249, 242, 0.6);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+  <div class="container">
+    <header>
+      <div class="badge">Veselé Vianoce 2026</div>
+      <h1>Pre Moničku s Helenku<br>spoločné zážitky</h1>
+      <p>Pod stromčekom Ťa nečaká len jeden darček, ale celý rok plný oddychu a rodinných dobrodružstiev.</p>
+    </header>
+
+    <main class="coupons">
+      <!-- Kupón 1: Wellness -->
+      <article class="coupon">
+        <div class="coupon-top">
+          <div class="coupon-header">
+            <span class="coupon-no">Poukaz č. 01</span>
+            <span class="coupon-tag">Oddych &amp; Relax</span>
+          </div>
+          <div class="illustration">
+            <svg viewBox="0 0 320 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="320" height="120" fill="#efe6cf"/>
+              <!-- Hory v pozadí -->
+              <path d="M10 92 L78 36 L132 76 L195 28 L265 78 L310 52 L320 92 Z" fill="#d8cbb0"/>
+              <path d="M78 36 L95 50 L82 54 L66 47 Z" fill="#fcf9f2"/>
+              <path d="M195 28 L216 44 L198 49 L179 40 Z" fill="#fcf9f2"/>
+              <!-- Voda bazéna -->
+              <rect x="0" y="84" width="320" height="36" fill="#3a6b5c"/>
+              <path d="M30 94 Q60 89 90 94 T150 94 T210 94 T270 94" stroke="#8ec2b1" stroke-width="2" stroke-linecap="round"/>
+              <path d="M55 106 Q85 101 115 106 T175 106 T235 106" stroke="#8ec2b1" stroke-width="2" stroke-linecap="round"/>
+              <!-- Para -->
+              <path d="M120 80 C112 68, 128 58, 120 44" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M158 80 C150 65, 168 54, 158 38" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M196 80 C188 68, 204 58, 196 44" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Srdce -->
+              <path d="M275 30 C275 24, 284 22, 287 28 C290 22, 299 24, 299 30 C299 37, 287 43, 287 43 C287 43, 275 37, 275 30Z" fill="#b84a39"/>
+            </svg>
+          </div>
+          <h2>Poukaz na predĺžený víkend s wellness</h2>
+          <p class="coupon-desc">Teplá voda, dobré jedlo, výlety a prechádzky a čas bez povinností.</p>
+        </div>
+        <div class="coupon-bottom">
+          <div class="meta-item">
+            <span>Platnosť</span>
+            <strong>Celý rok 2027</strong>
+          </div>
+          <div class="meta-item" style="text-align:right;">
+            <span>Pre koho</span>
+            <strong>2 dospelí + 1 dieťa</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kupón 2: Letecká dovolenka -->
+      <article class="coupon">
+        <div class="coupon-top">
+          <div class="coupon-header">
+            <span class="coupon-no">Poukaz č. 02</span>
+            <span class="coupon-tag">Leto &amp; More</span>
+          </div>
+          <div class="illustration">
+            <svg viewBox="0 0 320 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="320" height="120" fill="#efe6cf"/>
+              <!-- Slnko -->
+              <circle cx="242" cy="48" r="24" fill="#d4af37"/>
+              <circle cx="242" cy="48" r="32" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <!-- Oblaky -->
+              <path d="M36 62 H86 C93 62 93 50 84 50 C83 41 70 39 65 46 C59 42 50 47 50 53 C38 53 36 62 36 62Z" fill="#fcf9f2"/>
+              <path d="M135 80 H178 C184 80 184 70 176 70 C175 63 164 62 160 67 C155 64 147 68 147 73 C137 73 135 80 135 80Z" fill="#fcf9f2"/>
+              <!-- Trasa letu -->
+              <path d="M26 98 Q110 88 182 40" stroke="#1e2d26" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+              <!-- Lietadlo -->
+              <g transform="translate(182, 36) rotate(-24)">
+                <path d="M-18 4 L18 0 L-18 -4 L-14 0 Z" fill="#1e2d26"/>
+                <path d="M-6 2 L-12 12 L-2 10 L4 2 Z" fill="#3a6b5c"/>
+                <path d="M-6 -2 L-12 -12 L-2 -10 L4 -2 Z" fill="#3a6b5c"/>
+              </g>
+              <!-- More -->
+              <path d="M0 98 Q40 92 80 98 T160 98 T240 98 T320 98 V120 H0 Z" fill="#2c5e63"/>
+              <path d="M40 109 Q70 105 100 109 T160 109 T220 109 T280 109" stroke="#8ec2b1" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2>Poukaz na letnú leteckú dovolenku</h2>
+          <p class="coupon-desc">Letenky, slnko, teplé more a nezabudnuteľné letné dni tam, kam si vyberieme. Možno All-inclusive?</p>
+        </div>
+        <div class="coupon-bottom">
+          <div class="meta-item">
+            <span>Platnosť</span>
+            <strong>Celý rok 2027</strong>
+          </div>
+          <div class="meta-item" style="text-align:right;">
+            <span>Pre koho</span>
+            <strong>2 dospelí + 1 dieťa</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kupón 3: Dovolenka autom -->
+      <article class="coupon">
+        <div class="coupon-top">
+          <div class="coupon-header">
+            <span class="coupon-no">Poukaz č. 03</span>
+            <span class="coupon-tag">Roadtrip</span>
+          </div>
+          <div class="illustration">
+            <svg viewBox="0 0 320 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="320" height="120" fill="#efe6cf"/>
+              <!-- Slnko -->
+              <circle cx="62" cy="40" r="18" fill="#d4af37"/>
+              <!-- Kopce a cyprusy -->
+              <path d="M0 90 Q80 42 175 76 T320 68 V92 H0 Z" fill="#99b08e"/>
+              <path d="M236 74 L241 44 L246 74 Z" fill="#26473a"/>
+              <path d="M254 76 L260 48 L266 76 Z" fill="#3a6b5c"/>
+              <!-- Cesta -->
+              <rect x="0" y="90" width="320" height="30" fill="#2f3b35"/>
+              <path d="M10 105 H38 M60 105 H88 M110 105 H138 M160 105 H188 M210 105 H238 M260 105 H288" stroke="#f3e09b" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Auto s batožinou -->
+              <g transform="translate(116, 62)">
+                <rect x="24" y="-6" width="22" height="8" rx="2" fill="#b84a39"/>
+                <rect x="49" y="-4" width="16" height="6" rx="1.5" fill="#d4af37"/>
+                <path d="M8 22 L18 6 Q21 2 28 2 H62 Q68 2 74 10 L82 22 Z" fill="#1e2d26"/>
+                <path d="M23 18 L29 6 H44 V18 Z" fill="#d8e8e2"/>
+                <path d="M48 18 V6 H61 L69 18 Z" fill="#d8e8e2"/>
+                <rect x="2" y="18" width="90" height="16" rx="5" fill="#103227"/>
+                <circle cx="22" cy="34" r="9" fill="#111" stroke="#f3e09b" stroke-width="2.5"/>
+                <circle cx="72" cy="34" r="9" fill="#111" stroke="#f3e09b" stroke-width="2.5"/>
+                <circle cx="88" cy="24" r="3" fill="#f3e09b"/>
+              </g>
+            </svg>
+          </div>
+          <h2>Poukaz na letnú dovolenku autom</h2>
+          <p class="coupon-desc">Plný kufor, voda, sloboda zastaviť kdekoľvek a objavovať nové miesta.</p>
+        </div>
+        <div class="coupon-bottom">
+          <div class="meta-item">
+            <span>Platnosť</span>
+            <strong>Celý rok 2027</strong>
+          </div>
+          <div class="meta-item" style="text-align:right;">
+            <span>Pre koho</span>
+            <strong>2 dospelí + 1 dieťa</strong>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      S láskou pod stromček venuje Matúš ❤️
+      <small>Všetky zážitky si užijeme spolu!</small>
+    </footer>
+  </div>
+</body>
+</html>
